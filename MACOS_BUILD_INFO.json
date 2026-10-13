@@ -1,0 +1,50 @@
+{
+  "date_kst": "2026-10-11T10:20:08.603810+09:00",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "input_sha256": "0add4e51c4fc7c095751115ec8f6f31f8c495be1b66236aa830d7c51f4a0ecba",
+  "model_required": false,
+  "builds": {
+    "dashboard": "Vite 8.3.4 / TypeScript",
+    "simulator": "Vite 6.4.4"
+  },
+  "launcher_lifecycle_check": "passed",
+  "backend_tests": {
+    "total": 199,
+    "passed": 199,
+    "skipped": 0
+  },
+  "crawler_tests": {
+    "total": 37,
+    "passed": 34,
+    "skipped": 3
+  },
+  "social_tests": 53,
+  "dashboard_tests": 11,
+  "launcher_tests": {
+    "total": 12,
+    "passed": 11,
+    "skipped": 1
+  },
+  "integrated_lifecycle": {
+    "site_port": 54060,
+    "engine_port": 54061,
+    "collector": {
+      "status": "running",
+      "baseline_ready": true,
+      "pending": 0,
+      "error": null
+    },
+    "site_html": true,
+    "dashboard_html": true,
+    "startup_seconds": 0.83,
+    "owned_process_count": 5,
+    "remaining_owned_pids": [],
+    "ports_closed": true,
+    "instance_record_removed": true,
+    "stop_seconds": 0.53,
+    "venv_reused": true,
+    "passed": true,
+    "scope": "Local isolated startup and shutdown; no scenario load test"
+  }
+}
