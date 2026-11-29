@@ -1,159 +1,50 @@
-<div align="center">
-
 # ANTI_FIMI
 
-**흩어진 게시물을 연결하고, 함께 확산되는 행동의 근거를 살펴봅니다.**
+ANTI_FIMI is a local research prototype for investigating foreign information manipulation and interference (FIMI). It collects synthetic posts from the VEIL simulator and helps reviewers follow how stories spread, which accounts repeatedly share the same material, and which posts support each observation.
 
-A local-first workspace for information monitoring and evidence review.
+This repository preserves the hackathon team's macOS-ready baseline. The core analysis uses rules and runs locally. After dependencies are installed, the synthetic demo works without an external AI service.
 
-관측 → 연결 → 조사 → 검토
+[Original Korean README](https://github.com/IchBinYusi/ANTI_FIMI/blob/ed38e879cd1cf1967b6837aa7c585b2b9766298c/README.md)
 
-</div>
+## What the demo shows
 
----
+- **Collect and group posts.** Store the text, account, timestamp, and references for each observed post. Group related material by topic, shared URL, matching text, or quote and repost relationships.
+- **Trace spread and coordinated sharing.** Inspect repeated shared links and propagation paths. Open the underlying posts for each lead and see where an original source fell outside the collection.
+- **Review evidence.** Match observations with review steps from the included workbook. An optional C2PA integration can inspect signed image provenance metadata.
 
-ANTI_FIMI는 정보 조작·간섭(FIMI) 대응 연구를 위한 로컬 분석 플랫폼입니다. VEIL 시뮬레이터에서 생성한 게시물을 수집하고, 관련 이슈와 자료를 묶어 확산 흐름·계정 관계·검토 근거를 한 화면에서 확인합니다.
+VEIL includes synthetic scenarios covering a complex wartime crisis, a disaster relief rumor, and coordinated sharing patterns. The simulator provides a controlled source of posts for the collector and the dashboard.
 
-**이 저장소는 macOS 실행을 정비한 프로젝트의 기록용 기준 버전입니다.** 기본 분석은 규칙 기반이며, 로컬 LLM이나 외부 AI API 없이 동작합니다.
+## Run locally
 
-## 한눈에 보기
-
-| 기능 | 하는 일 |
-| --- | --- |
-| **실시간 관측** | 공개 게시물 HTML을 수집하고 원문·계정·게시 시각·참조 관계를 저장 |
-| **이슈 분류** | 관측된 어휘와 원본 참조를 바탕으로 전선·후퇴·동맹·민간 피해 등 이슈 정리 |
-| **자료 연결** | 동일 URL·동일 문구·인용·재게시를 연결해 관련 자료 묶음 구성 |
-| **행동 조사망** | 반복 공동 공유와 확산 관계를 분석하고 근거 게시물 표시 |
-| **출처 추적** | 수집 범위에서 관측된 인용·재게시·답글 경로와 미수집 원본 표시 |
-| **대응 검토** | Excel 운용표의 대응 절차와 관련 검토 후보 연결 |
-| **이미지 출처 기록** | 선택 설치한 C2PA SDK로 이미지의 서명·출처 메타데이터 검사 |
-
-## 빠른 시작
-
-### macOS
-
-**준비:** Python 3.10 이상과 Node.js 22.13 이상, npm을 설치합니다. 검증에 사용한 환경은 Apple Silicon Mac · Python 3.12입니다.
-
-1. 저장소를 내려받아 압축을 풀거나 클론합니다.
-2. `START_ANTI_FIMI.command`를 더블클릭합니다.
-3. 처음 실행하면 수집 환경을 설치하고 두 웹 화면을 빌드합니다.
-4. VEIL에서 시나리오를 시작하고 사건관측실에서 유입·확산·조사망을 확인합니다.
-
-| 화면 | 기본 주소 |
-| --- | --- |
-| VEIL 시뮬레이터 | http://127.0.0.1:5180/ |
-| 사건관측실 | http://127.0.0.1:8788/ |
-
-**종료:** `STOP_ANTI_FIMI.command`를 더블클릭하거나 실행 터미널에서 Ctrl+C를 누릅니다.
-
-터미널로 실행하려면 프로젝트의 최상위 폴더에서:
+**macOS:** Python 3.10 or later, Node.js 22.13 or later, and npm. The archived setup was tested on an Apple Silicon Mac with Python 3.12.
 
 ```sh
 python3 start_macos.py
 ```
 
-설치와 빌드만 준비하거나 다른 포트를 사용하려면:
+You can also open `START_ANTI_FIMI.command`. The first launch installs dependencies and builds the two web interfaces, so it needs internet access.
 
-```sh
-python3 start_macos.py --prepare-only --no-pause
-python3 start_macos.py --site-port 5190 --engine-port 8791
-```
+1. Open the **VEIL simulator** at <http://127.0.0.1:5180/> and start a scenario.
+2. Open the **monitoring dashboard** at <http://127.0.0.1:8788/> and follow the incoming posts, topics, and evidence links.
+3. Stop the demo with Ctrl+C or `STOP_ANTI_FIMI.command`.
 
-첫 설치에는 인터넷이 필요합니다. 의존성과 화면을 준비한 뒤에는 기본 합성 시연과 분석을 외부 AI API 없이 실행할 수 있습니다. 자세한 설정은 [macOS 실행 안내](README_MACOS.md)를 참고하세요.
+See the [macOS guide](README_MACOS.md) for setup and port options, or the [Windows guide](README_WINDOWS_CONNECTED.md) for the Windows launcher.
 
-### Windows
-
-Python 3.12와 Node.js 22.13 이상, npm을 준비한 뒤 대시보드를 먼저 빌드합니다.
-
-```powershell
-Push-Location .\fimi-dashboard
-npm.cmd ci
-npm.cmd run build
-Pop-Location
-.\START_ANTI_FIMI.cmd
-```
-
-종료는 `STOP_ANTI_FIMI.cmd`입니다. [Windows 통합 실행 안내](README_WINDOWS_CONNECTED.md)에 상세 절차가 있습니다.
-
-## 데이터 흐름
-
-```mermaid
-flowchart LR
-    A["VEIL 시뮬레이터"] --> B["공개 게시물 HTML"]
-    B --> C["Python 수집기"]
-    C --> D["원문 저장 · API · SQLite"]
-    D --> E["이슈 분류 · 자료 연결"]
-    D --> F["반복 행동 · 확산 분석"]
-    D --> G["관측 출처 추적"]
-    E --> H["사건관측실"]
-    F --> H
-    G --> H
-    I["Excel 운용표"] --> H
-```
-
-수집기는 전송 대기 자료를 저장하고 재시도합니다. 시연마다 수집 기록을 구분하며, 사용 중인 다른 서버를 강제로 종료하지 않습니다.
-
-## 시뮬레이션
-
-- **전시 복합 위기:** 전선·후퇴 명령·동맹·시설·민간 피해·피란·경제 등 10개 이슈
-- **재난구호 협력:** 협력 취소설과 다국어 반응 확산
-- **CIB 실험 6종:** 단발성 확산, 반복 공조, 다단계 증폭, 사칭·미확인 명령 관련 검토 사례
-
-전시 시나리오의 기본 실행은 총 1,801개 게시물을 0.1~0.4초 간격으로 생성합니다. 이 기록 버전에는 이전 별도 프로젝트의 무제한 생성·고속 증분 수집 변경이 포함되어 있지 않습니다.
-
-## 관측과 판단의 경계
-
-**확산이 크거나 출처가 불명확하다는 이유만으로 허위 정보로 확정하지 않습니다.**
-
-- 이슈 분류는 같은 주제를 모으는 기능입니다. 주장·질문·반박이 함께 포함될 수 있습니다.
-- 최초 관측 게시물은 실제 최초 유포자를 뜻하지 않습니다.
-- 행동 경보는 검토 후보입니다. 봇·악성 의도·국가 배후를 자동 확정하지 않습니다.
-- C2PA 기록은 출처 메타데이터의 검증 자료입니다. 이미지 내용의 진실성이나 AI 생성 여부 전체를 보증하지 않습니다.
-- 기본 확산 상태 판정에는 최소 10분의 이력이 필요합니다. 짧은 시연에서는 자료 축적 중으로 표시될 수 있습니다.
-
-현재 제공하는 것은 **관측 자료와 검토 근거**입니다. 아래 사실 검증 단계는 향후 개발 항목으로 구분합니다.
-
-## 다음 단계
-
-- [ ] 주장 단위로 주체·행동·장소·시각·수량 추출
-- [ ] 원본 기사·발표문과 출처 신원 확인
-- [ ] 로컬 근거 저장소 및 독립 원출처 연결
-- [ ] 지지·반박·맥락 불일치 근거를 나란히 비교
-- [ ] 검토자 판단·정정·만료 이력 관리
-
-## 프로젝트 구조
+## How it works
 
 ```text
-ANTI_FIMI/
-├── ANTI_FIMI/           # 분석 엔진 · API · 검토 규칙
-├── fimi-dashboard/      # React 사건관측실
-├── veil-crawler/
-│   ├── crawler/         # HTML 수집기 · 전송 대기 저장
-│   └── veil-social/     # VEIL 시뮬레이터
-├── ANTI_FIMI_운용표_v1.0.xlsx
-├── start_macos.py
-└── START_ANTI_FIMI.command
+VEIL simulator → HTML collector → Python API and SQLite → React dashboard
 ```
 
-**기술:** Python · SQLite · requests · BeautifulSoup · React · TypeScript · Vite · ECharts · Cytoscape.js
-
-## 개발 기록
-
-| 날짜 | 기록 |
+| Component | Role |
 | --- | --- |
-| 2026-10-11 | macOS 통합 실행·종료, 가상환경 재사용, 두 화면 빌드 검증 |
-| 2026-10-14 | GitHub 기록용 README 정리 및 사실 검증 개발 방향 기록 |
+| [Analysis engine](ANTI_FIMI/README.md) | Stores posts, groups issues, identifies review leads, and exposes the API |
+| [Collector](veil-crawler/crawler/README.md) | Collects posts and queues data for retry if delivery fails |
+| `veil-crawler/veil-social/` | Generates synthetic scenarios and serves the VEIL interface |
+| `fimi-dashboard/` | Displays timelines, account relationships, and the evidence behind each lead |
 
-macOS 정비 당시 백엔드 **199개**, 실행기 **11개**, 수집기 **34개**, 사이트 **53개**, 대시보드 **11개** 검사를 통과했습니다. 임시 포트의 통합 시작·종료에서는 사이트·사건관측실·수집기 연결과 관련 프로세스 정리를 확인했습니다. Windows 전용 실행기 검사 1개와 수집기 검사 3개는 건너뛰었습니다. 실제 데이터 정확도나 대량 시나리오 성능을 측정한 결과는 아닙니다.
+## Verification and limits
 
-## 더 읽기
+The archived macOS verification covered the backend, collector, simulator, dashboard, and launcher. An integrated run confirmed that the services connected and stopped cleanly. See the [build record](MACOS_BUILD_INFO.json) for the recorded results.
 
-- [맥 실행 안내](README_MACOS.md)
-- [Windows 실행 안내](README_WINDOWS_CONNECTED.md)
-- [분석 엔진과 API](ANTI_FIMI/README.md)
-- [새 시연과 기록 분리](ANTI_FIMI/README_NEW_DEMO.md)
-- [수집기](veil-crawler/crawler/README.md)
-- [선택 AI 입력 계약](ANTI_FIMI/AI_CONTRACT.md)
-- [이슈 분류와 경보 기준](README_ISSUE_ALERT_FIX.md)
-
-실행 기록·DB·인증정보·캐시·설치 환경은 저장소에 포함하지 않습니다. 합성 시연용 자료와 운용표, 소스 코드와 실행 안내를 보존합니다.
+A propagation graph reflects only posts the collector observed. Repeated sharing is a lead for review, and source attribution and coordination require independent evidence. The prototype has not been evaluated for accuracy or throughput on real-world datasets.
